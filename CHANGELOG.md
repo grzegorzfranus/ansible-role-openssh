@@ -5,6 +5,13 @@ All notable changes to this OpenSSH role will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.4](https://github.com/grzegorzfranus/ansible-role-openssh/compare/v3.1.3...v3.1.4) (2026-12-21)
+
+
+### Dependencies
+
+* **deps:** bump raven-actions/actionlint from 2.2.0 to 2.3.0 in the minor-and-patch group ([#51](https://github.com/grzegorzfranus/ansible-role-openssh/issues/51)) ([b975c48](https://github.com/grzegorzfranus/ansible-role-openssh/commit/b975c48bb99daa265e157f9cb7e41cb6476db800))
+
 ## [3.1.3](https://github.com/grzegorzfranus/ansible-role-openssh/compare/v3.1.2...v3.1.3) (2026-10-19)
 
 
