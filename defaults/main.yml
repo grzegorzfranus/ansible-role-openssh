@@ -241,9 +241,13 @@ openssh_macs:
   - "hmac-sha2-512-etm@openssh.com"
   - "hmac-sha2-256-etm@openssh.com"
 
-# Key exchange algorithms offered by the daemon, in preference order
-# Valid values: list of KEX algorithm names supported by the installed OpenSSH build
+# Key exchange algorithms offered by the daemon, in preference order; the hybrid post-quantum
+# ones come first, and names the installed OpenSSH build does not support are left out
+# Valid values: list of KEX algorithm names
 openssh_kex_algorithms:
+  - "mlkem768x25519-sha256"
+  - "sntrup761x25519-sha512"
+  - "sntrup761x25519-sha512@openssh.com"
   - "curve25519-sha256@libssh.org"
   - "curve25519-sha256"
   - "diffie-hellman-group16-sha512"
