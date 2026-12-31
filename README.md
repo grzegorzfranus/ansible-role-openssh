@@ -276,14 +276,19 @@ openssh_macs:
   - "hmac-sha2-256-etm@openssh.com"
 ```
 
-**Default key exchange algorithms (modern security):**
+**Default key exchange algorithms (hybrid post-quantum first):**
 ```yaml
 openssh_kex_algorithms:
+  - "mlkem768x25519-sha256"
+  - "sntrup761x25519-sha512"
+  - "sntrup761x25519-sha512@openssh.com"
   - "curve25519-sha256@libssh.org"
   - "curve25519-sha256"
   - "diffie-hellman-group16-sha512"
   - "diffie-hellman-group18-sha512"
 ```
+
+The first three algorithms combine a post-quantum key exchange with Curve25519, which protects recorded sessions against later decryption. OpenSSH 9.9 and newer support `mlkem768x25519-sha256`, older releases use the `sntrup761x25519` variants. The classical algorithms stay in the list for clients without hybrid support. A playbook that sets `openssh_kex_algorithms` itself replaces the whole list and has to add the hybrid algorithms on its own.
 
 **Default host key algorithms (Ed25519 and strong RSA):**
 ```yaml
@@ -734,6 +739,7 @@ Automated via [Release Please](https://github.com/googleapis/release-please). Re
         openssh_macs:
           - "hmac-sha2-512-etm@openssh.com"
         openssh_kex_algorithms:
+          - "mlkem768x25519-sha256"
           - "curve25519-sha256@libssh.org"
         openssh_host_key_algorithms:
           - "ssh-ed25519"
